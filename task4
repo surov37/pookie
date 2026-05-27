@@ -1,0 +1,41 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(0); cin.tie(0);
+    int N, M; 
+    cin >> N >> M;
+    vector<vector<pair<int, int>>> g(N + 1);
+    for(int i = 0, u, v, w; i < M; ++i) { 
+        cin >> u >> v >> w; 
+        g[u].push_back({v,w}); 
+    }
+    vector<long long> dp(N + 1, -2e18); 
+    vector<int> p(N + 1, 0);
+    dp[1] = 0;
+    for(int i = 1; i <= N; ++i) {
+            if(dp[i] > -2e18) {
+            for(auto [v,w]: g[i]) {
+                if(dp[i] + w > dp[v]) { 
+                    dp[v] = dp[i] + w; p[v] = i; 
+                }
+            }
+        }
+    }
+    cout << dp[N] << '\n';
+    vector<int> path; 
+    for(int cur = N; cur; cur = p[cur]) {
+        path.push_back(cur);
+    };
+    reverse(path.begin(), path.end());
+    for(int i = 0; i < path.size(); ++i) {
+        cout << path[i];
+        if (i == path.size() - 1) {
+            cout << '\n';
+        }
+        else {
+            cout << ' ';
+        }
+    };
+}
